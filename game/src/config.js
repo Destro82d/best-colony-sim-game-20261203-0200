@@ -23,7 +23,7 @@ export const GOAL_DAY = 30;
 export const GOAL_POP = 8;
 
 /** Tile kinds on the ground layer. */
-export const G = { GRASS: 0, DIRT: 1, SAND: 2, WATER: 3, ROCK: 4, TREE: 5, FLOOR: 6, FARM: 7 };
+export const G = { GRASS: 0, DIRT: 1, SAND: 2, WATER: 3, ROCK: 4, TREE: 5, FLOOR: 6, FARM: 7, PATH: 8 };
 
 /** Building kinds placed on tiles. WALL and DOOR sit on the structure layer. */
 export const B = {

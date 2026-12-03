@@ -1,7 +1,7 @@
 // Emberfall Landing entry point: wires the world, renderer and input into a fixed-step loop.
-// ?shot=cover|work|night|goal stages a deterministic scene for screenshots; ?seed=N reseeds.
+// ?shot=cover|work|winter|victory stages a deterministic scene for screenshots; ?seed=N reseeds.
 
-import { STEP, VIEW } from './config.js';
+import { MAP_H, MAP_W, STEP, VIEW } from './config.js';
 import { makeInput } from './input.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE, draw } from './render.js';
 import { stageShot } from './shots.js';
@@ -21,12 +21,14 @@ const world = new World(seed);
 const ui = {
   menuOpen: true, selectedKind: null, selectedColonist: 0,
   hoverTile: null, speed: 1, paused: false,
+  cam: { cx: MAP_W / 2, cy: MAP_H / 2, zoom: 1 },
 };
 let screen = SCREEN_TITLE;
 let started = false;
 
 function startGame() {
   world.reset();
+  ui.cam = { cx: MAP_W / 2, cy: MAP_H / 2, zoom: 1 };
   screen = SCREEN_PLAY;
   started = true;
 }

@@ -272,7 +272,9 @@ export class World {
         options.push({ type: 'cook', b, score: 54 + c.skills.cook * 3 + (R.meals < 8 ? 30 : 0) });
       }
       if (b.kind === B.WORKSHOP && b.built >= 1 && this.powerNow() > 0) {
-        options.push({ type: 'research', b, score: 26 + c.skills.research * 3 });
+        // Research competes with tend/haul for a skilled researcher's time; at the old
+        // weight it never won a single shift in a 30-day colony.
+        options.push({ type: 'research', b, score: 38 + c.skills.research * 3 });
       }
     }
     if (this.drops.length && this.buildings.some((b) => b.kind === B.STORAGE && b.built >= 1)) {

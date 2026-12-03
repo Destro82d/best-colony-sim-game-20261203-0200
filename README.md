@@ -13,3 +13,6 @@ farm → kitchen → meals; power, seasons, rain, traders and illness events sha
 Goal: survive 30 days and grow to 8 souls. Keyboard + mouse, offline, deterministic seed.
 
 Run locally: `node serve.ts`, open http://localhost:8080. Hand in: `MAKEFUN_OUTPUT_DIR=out node main.ts`.
+
+v2: camera zoom/pan (wheel, WASD, 0 resets), roofed houses with chimneys and lit windows,
+packed-earth paths, fenced farm plots, golden-hour light, and a real snowbound winter.
